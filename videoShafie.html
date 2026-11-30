@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Video | Personal Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0f172a;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+    .video-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #0f172a;
+    }
+    .local-picker {
+      margin-top: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .local-picker-info {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .file-input-label {
+      display: inline-block;
+      cursor: pointer;
+    }
+    #videoFileInput {
+      display: none;
+    }
+    .video-status {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary-indigo);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">WebPage Shafie</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Homepage</a></li>
+      <li><a href="biodataShafie.html">My Biodata</a></li>
+      <li><a href="portfolioShafie.html">My Portfolio</a></li>
+      <li><a href="videoShafie.html" class="active">My Video</a></li>
+      <li><a href="comments.html">Your Comments</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section class="card">
+      <h2>My Video</h2>
+      <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+        video of some my project and assignment
+
+      </p>
+
+      <div class="video-box">
+        <!-- Letakkan fail video anda (contoh: myvideo.mp4) dalam folder yang sama -->
+        <video id="showcaseVideo" controls preload="metadata" playsinline>
+          <source src="videolast.mp4" type="video/mp4">
+          Your browser does not support HTML5 video playback.
+        </video>
+      </div>
+
+      
+
+        <label for="videoFileInput" class="btn file-input-label">
+          Choose Video File
+        </label>
+        <input type="file" id="videoFileInput" accept="video/mp4,video/webm,video/ogg,video/*">
+      </div>
+
+      <div id="videoStatus" class="video-status"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Mohamad Shafie | IM22503 Personal Page Development</p>
+  </footer>
+
+  <script>
+    const videoEl = document.getElementById("showcaseVideo");
+    const fileInput = document.getElementById("videoFileInput");
+    const statusEl = document.getElementById("videoStatus");
+    let currentBlobUrl = null;
+
+    fileInput.addEventListener("change", function () {
+      const file = this.files && this.files[0];
+      if (!file) return;
+
+      if (currentBlobUrl) {
+        URL.revokeObjectURL(currentBlobUrl);
+      }
+
+      currentBlobUrl = URL.createObjectURL(file);
+      videoEl.src = currentBlobUrl;
+      videoEl.load();
+      videoEl.play().catch(() => {});
+
+      statusEl.textContent = "Previewing selected file: " + file.name + " (Copy this file into your project folder and name it myvideo.mp4 for permanent loading).";
+    });
+
+    videoEl.addEventListener("error", function () {
+      if (!fileInput.files || fileInput.files.length === 0) {
+        statusEl.textContent = "Video file 'myvideo.mp4' not found in folder yet. Click 'Choose Video File' to preview a video from your device.";
+      }
+    });
+  </script>
+</body>
+</html>

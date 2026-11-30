@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homepage | Personal Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .contact-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .contact-modal-backdrop.open {
+      display: flex;
+    }
+    .contact-modal-box {
+      width: 100%;
+      max-width: 340px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 1.25rem;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+      border: 1px solid rgba(104, 60, 207, 0.25);
+      text-align: left;
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+    .contact-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+    .contact-modal-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+    }
+    .contact-close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--text-dark);
+    }
+    .contact-close-btn:hover {
+      background: #e2e8f0;
+    }
+    .contact-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.72rem 0.95rem;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.94rem;
+      margin-bottom: 0.35rem;
+      background: #f8fafc;
+      transition: all 0.2s ease;
+    }
+    .contact-option:hover {
+      background: linear-gradient(135deg, rgba(0, 2, 139, 0.1), rgba(104, 60, 207, 0.18));
+      color: #00028b;
+      transform: translateX(2px);
+    }
+    .contact-divider {
+      height: 1px;
+      background: #e2e8f0;
+      margin: 0.6rem 0;
+    }
+    .contact-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin: 0.35rem 0.25rem 0.45rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">WebPage Shafie</div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Homepage</a></li>
+      <li><a href="biodataShafie.html">My Biodata</a></li>
+      <li><a href="portfolioShafie.html">My Portfolio</a></li>
+      <li><a href="videoShafie.html">My Video</a></li>
+      <li><a href="comments.html">Your Comments</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <!-- Bahagian Profil di Tengah Atas -->
+    <section class="card hero-center">
+      <div class="profile-frame">
+        <img src="gambarpie.jpeg" alt="Profile Picture">
+      </div>
+      
+      <span class="badge-role" id="dynamic-role">Student</span>
+      <h1>Mohamad Shafie bin Japirin</h1>
+      <p class="intro-text">
+        Welcome to my digital portfolio.  I'm a student learning web development, information systems, and digital multimedia. This is where I share the projects I've been working on.
+      </p>
+
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; align-items: center;">
+        <a href="portfolioShafie.html" class="btn">Explore My Work</a>
+        <button type="button" id="getInTouchBtn" class="btn" style="background: linear-gradient(135deg, #00028b, #683ccf);" aria-expanded="false">
+          Get In Touch &#9662;
+        </button>
+      </div>
+    </section>
+
+    <!-- Bahagian Bawah: Kemahiran & Minat -->
+    <section class="card">
+      <h2>Skills & Core Interests</h2>
+      <div class="grid-2">
+        <div class="skill-item">
+          <h3>Technical Skills</h3>
+          <div class="tag-container">
+            <span class="tag">HTML5 & CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Responsive Design</span>
+            <span class="tag">Database Management</span>
+            <span class="tag">UI/UX Prototyping</span>
+          </div>
+        </div>
+        <div class="skill-item">
+          <h3>Personal Interests</h3>
+          <div class="tag-container">
+            <span class="tag">Web Architecture</span>
+            <span class="tag">Tech Reviews</span>
+            <span class="tag">Photography</span>
+            <span class="tag">E-Sports Strategy</span>
+            <span class="tag">Badminton</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Kotak Pilihan Get In Touch -->
+  <div id="contactModal" class="contact-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="contact-modal-box">
+      <div class="contact-modal-header">
+        <span id="contactModalTitle" class="contact-modal-title">Get In Touch</span>
+        <button type="button" id="closeContactModal" class="contact-close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="contact-label">Comments Section</div>
+      <a href="comments.html" class="contact-option">
+        <span>Your Comments</span>
+        <span>&#8594;</span>
+      </a>
+
+      <div class="contact-divider"></div>
+      <div class="contact-label">Social Media</div>
+
+      <a href="https://www.instagram.com/sesatboy?igsh=bDR4MTllbmc1MzU1&utm_source=qr" target="_blank" rel="noopener noreferrer" class="contact-option">
+        <span>Instagram</span>
+        <span>&#8599;</span>
+      </a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="contact-option">
+        <span>LinkedIn</span>
+        <span>&#8599;</span>
+      </a>
+      <a href="https://wa.me/601123409025" target="_blank" rel="noopener noreferrer" class="contact-option">
+        <span>WhatsApp</span>
+        <span>&#8599;</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Mohamad Shafie bin Japirin | IM22503 Personal Page Development</p>
+  </footer>
+
+  <script>
+    const roles = ["Student", "Aspiring Web Developer", "Digital Content Creator"];
+    let index = 0;
+    const roleElement = document.getElementById("dynamic-role");
+    setInterval(() => {
+      index = (index + 1) % roles.length;
+      roleElement.style.opacity = 0;
+      setTimeout(() => {
+        roleElement.textContent = roles[index];
+        roleElement.style.opacity = 1;
+      }, 300);
+    }, 3000);
+
+    const touchBtn = document.getElementById("getInTouchBtn");
+    const contactModal = document.getElementById("contactModal");
+    const closeModalBtn = document.getElementById("closeContactModal");
+
+    function openModal() {
+      contactModal.classList.add("open");
+      touchBtn.setAttribute("aria-expanded", "true");
+    }
+
+    function closeModal() {
+      contactModal.classList.remove("open");
+      touchBtn.setAttribute("aria-expanded", "false");
+    }
+
+    touchBtn.addEventListener("click", function(e) {
+      e.preventDefault();
+      openModal();
+    });
+
+    closeModalBtn.addEventListener("click", closeModal);
+
+    contactModal.addEventListener("click", function(e) {
+      if (e.target === contactModal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape" && contactModal.classList.contains("open")) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>

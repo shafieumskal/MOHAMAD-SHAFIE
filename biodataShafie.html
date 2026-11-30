@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Biodata | Personal Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .bio-social-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+    .bio-social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #ffffff;
+      background: linear-gradient(135deg, #00028b, #683ccf);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .bio-social-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(104, 60, 207, 0.28);
+    }
+    .bio-social-link.alt {
+      background: linear-gradient(135deg, #059669, #0284c7);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Webpage Shafie</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Homepage</a></li>
+      <li><a href="biodataShafie.html" class="active">My Biodata</a></li>
+      <li><a href="portfolioShafie.html">My Portfolio</a></li>
+      <li><a href="videoShafie.html">My Video</a></li>
+      <li><a href="comments.html">Your Comments</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section class="card">
+      <h2>Personal Biodata</h2>
+
+      <div class="biodata-layout">
+        <!-- Gambar Profil di Sebelah Jadual (Beranimasi dari Homepage) -->
+        <div class="biodata-photo-box">
+          <div class="profile-frame shared-profile-pic">
+            <img src="gambarpie.jpeg" alt="Mohamad Shafie">
+          </div>
+          <span class="badge-role" style="margin-bottom: 0.3rem;">BI24110180</span>
+          <strong style="font-size: 1.05rem; color: var(--text-dark);">Mohamad Shafie bin Japirin</strong>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">UMS Kampus Antarabangsa Labuan</span>
+        </div>
+
+        <!-- Jadual Personal Biodata -->
+        <div class="biodata-table-box">
+          <div class="table-responsive">
+            <table>
+              <tr>
+                <th style="width: 32%;">Attribute</th>
+                <th>Details</th>
+              </tr>
+              <tr>
+                <td><strong>Full Name</strong></td>
+                <td>Mohamad Shafie bin Japirin</td>
+              </tr>
+              <tr>
+                <td><strong>Student ID</strong></td>
+                <td>BI24110180</td>
+              </tr>
+              <tr>
+                <td><strong>Course Code</strong></td>
+                <td>IM22503 Web Programming</td>
+              </tr>
+              <tr>
+                <td><strong>Location</strong></td>
+                <td>Universiti Malaysia Sabah, Kampus Antarabangsa Labuan, Malaysia</td>
+              </tr>
+              <tr>
+                <td><strong>Email</strong></td>
+                <td>shafiejapirin@gmail.com</td>
+              </tr>
+              <tr>
+                <td><strong>Phone Number</strong></td>
+                <td><a href="tel:+601123409025" style="color: var(--primary-indigo); font-weight: 600; text-decoration: none;">+60 11-2340 9025</a></td>
+              </tr>
+              <tr>
+                <td><strong>Social Media</strong></td>
+                <td>
+                  <div class="bio-social-group">
+                    <a href="https://www.instagram.com/sesatboy?igsh=bDR4MTllbmc1MzU1&utm_source=qr" target="_blank" rel="noopener noreferrer" class="bio-social-link">
+                      <span>Instagram</span>
+                      <span>&#8599;</span>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="bio-social-link">
+                      <span>LinkedIn</span>
+                      <span>&#8599;</span>
+                    </a>
+                    <a href="https://wa.me/601123409025" target="_blank" rel="noopener noreferrer" class="bio-social-link alt">
+                      <span>WhatsApp</span>
+                      <span>&#8599;</span>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Languages</strong></td>
+                <td>Bahasa Melayu (Native), English (Fluent)</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Syarat 4: Provide a Timetable -->
+    <section class="card">
+      <h2>Weekly Academic &amp; Study Timetable</h2>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>08:00 AM - 10:00 AM</th>
+              <th>10:00 AM - 12:00 PM</th>
+              <th>02:00 PM - 04:00 PM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Monday</strong></td>
+              <td>IM22503 Web Programming</td>
+              <td>Assignment / Self-Study</td>
+              <td>Web programming lab Session</td>
+            </tr>
+            <tr>
+              <td><strong>Tuesday</strong></td>
+              <td>Augmented Reality Lab Session</td>
+              <td>Assignment / Self-Study</td>
+              <td>Rest &amp; Recreation</td>
+            </tr>
+            <tr>
+              <td><strong>Wednesday</strong></td>
+              <td>IM32303 Computer Graphics</td>
+              <td>Assignment / Self-Study</td>
+              <td>Assignment / Self-Study</td>
+            </tr>
+            <tr>
+              <td><strong>Thursday</strong></td>
+              <td>Computer Graphics Lab Session</td>
+              <td>Assignment / Self-Study</td>
+              <td>IT32603 Augmented Reality</td>
+            </tr>
+            <tr>
+              <td><strong>Friday</strong></td>
+              <td>IP00903 Principles Of Accounting</td>
+              <td>Revision &amp; Quiz Prep</td>
+              <td>IT32503 Cyber Security</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Mohamad Shafie | IM22503 Personal Page Development</p>
+  </footer>
+</body>
+</html>
